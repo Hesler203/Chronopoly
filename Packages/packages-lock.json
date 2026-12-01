@@ -10,13 +10,6 @@
       },
       "hash": "92594ca25196281feabff17b213a42b8fdc7c1fb"
     },
-    "com.annulusgames.alchemy": {
-      "version": "https://github.com/annulusgames/Alchemy.git?path=/Alchemy/Assets/Alchemy",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "55c73043bdc4bc9cc3830596be2c5815ef2f2628"
-    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,

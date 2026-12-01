@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "com.anchorpoint.sourcecontrol": "https://github.com/Anchorpoint-Software/ap-unity.git",
-    "com.annulusgames.alchemy": "https://github.com/annulusgames/Alchemy.git?path=/Alchemy/Assets/Alchemy",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.ide.rider": "3.0.38",

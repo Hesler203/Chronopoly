@@ -78,9 +78,8 @@ public class HUD : MonoBehaviour
     {
         Debug.Log("<color=green>OnRollClicked</color>");
         AudioManager.PlayClick();
-        int diceRoll = DiceManager.Instance.RollDice();
+        StartCoroutine(DiceManager.Instance.RollDice());
         BottomUI.SetActive(false);
-        PlayerManager.GetCurrentPlayer().MvCore.MovePlayer(diceRoll);
     }
 
     public void OnTradeClicked()

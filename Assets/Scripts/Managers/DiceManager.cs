@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -6,6 +7,15 @@ using UnityEngine;
 public class DiceManager : MonoBehaviour
 {
     public static DiceManager Instance;
+
+    [Header("Dice")]
+    public Die Die1;
+    public Die Die2;
+    public Transform RestLocation;
+    public float LaunchPointOffset;
+    public float LaunchForce;
+    public float LaunchTorque;
+    public bool isRolling { get; private set; }
 
     [Header("Cheats")]
     [SerializeField] private bool isRiggedDice;
@@ -19,20 +29,78 @@ public class DiceManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        RestLocation.position = transform.position;
     }
 
-    public void ResetDice()
+    public void ResetDice(bool isTurnEnd = true, Die _die = null)
     {
-        DoublesCount = 0;
-        DoublesRolled = false;
+        if (isTurnEnd)
+        {
+            DoublesCount = 0;
+            DoublesRolled = false;
+        }
+        if (_die != null)
+        {
+            _die.transform.position = RestLocation.position;
+            _die.Rb.constraints.HasFlag(RigidbodyConstraints.FreezeAll);
+        }
     }
 
-    public int RollDice()
+    public IEnumerator RollDice()
     {
-        int minRoll = 1;
-        int maxRoll = 6;
-        int dice1 = Random.Range(minRoll, ++maxRoll);
-        int dice2 = Random.Range(minRoll, ++maxRoll);
+        if (isRolling)
+        {
+            Die1.gameObject.SetActive(false);
+            Die2.gameObject.SetActive(false);
+        }
+        isRolling = true;
+
+        Die1.gameObject.SetActive(true);
+        Die1.Rb.constraints.HasFlag(RigidbodyConstraints.None);
+        Die2.gameObject.SetActive(true);
+        Die2.Rb.constraints.HasFlag(RigidbodyConstraints.None);
+
+        LaunchDie(Die1);
+        LaunchDie(Die2);
+
+        StartCoroutine(WaitForRollingStop());
+        yield return new WaitUntil(() => !isRolling);
+        yield return new WaitForSeconds(1.0f);
+        int totalRoll = DetermineRollResults();
+        PlayerManager.GetCurrentPlayer().MvCore.MovePlayer(totalRoll);
+    }
+
+    private IEnumerator WaitForRollingStop()
+    {
+        StartCoroutine(Die1.WaitForRollStop());
+        StartCoroutine(Die2.WaitForRollStop());
+        while (!(Die1.isRolling == false && Die2.isRolling == false))
+        {
+            yield return new WaitForFixedUpdate();
+        }
+        isRolling = false;
+        Debug.Log("finished roll");
+    }
+
+    private void LaunchDie(Die _die)
+    {
+        _die.transform.position = RestLocation.position + (Vector3.up * LaunchPointOffset);
+        _die.transform.rotation = Random.rotation;
+        _die.Rb.linearVelocity = Vector3.zero;
+        _die.Rb.angularVelocity = Vector3.zero;
+        _die.Rb.AddForce(Vector3.forward * LaunchForce, ForceMode.Impulse);
+        _die.Rb.AddTorque(Random.insideUnitSphere * LaunchTorque, ForceMode.Impulse);
+    }
+
+    public int DetermineRollResults()
+    {
+        //int minRoll = 1;
+        //int maxRoll = 6;
+        //int dice1 = Random.Range(minRoll, ++maxRoll);
+        //int dice2 = Random.Range(minRoll, ++maxRoll);
+
+        int dice1 = Die1.GetTopFaceValue();
+        int dice2 = Die2.GetTopFaceValue();
 
         if (isRiggedDice)
         {
@@ -58,6 +126,9 @@ public class DiceManager : MonoBehaviour
             Debug.Log("Go To Jail");
             return -99;
         }
+
+        ResetDice(false, Die1);
+        ResetDice(false, Die2);
 
         return totalRoll;
     }
