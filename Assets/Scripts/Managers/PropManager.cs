@@ -42,6 +42,7 @@ public class PropManager : MonoBehaviour
             ListPropertiesOwned.Add(new PropertyOwnership(_soSpotProp, false, 0, 0));
             player.AdjustPlayerMoney(-_soSpotProp.GetPrice());
             AudioManager.PlayMoney();
+            Board.Instance.Spots[(int)_soSpotProp.SpotPosition].ChangeCubeColorToOwnerColor(player);
             return true;
         }
         else
