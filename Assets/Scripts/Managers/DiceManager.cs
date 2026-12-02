@@ -48,6 +48,7 @@ public class DiceManager : MonoBehaviour
 
     public IEnumerator RollDice()
     {
+        CameraManager.SetCurrentCamera(eCameraPosition.main, transform);
         if (isRolling)
         {
             Die1.gameObject.SetActive(false);
@@ -108,7 +109,10 @@ public class DiceManager : MonoBehaviour
             dice2 = riggedDice2;
         }
 
-        Debug.Log("Dices rolled: " + dice1 + " & " + dice2);
+        string message = "Dices rolled: " + dice1 + " & " + dice2;
+        CanvasManager.Instance.HUD.ShowHUDMessage(message, 1.5f, true);
+        Debug.Log(message);
+
         int totalRoll = dice1 + dice2;
 
         if (dice1 == dice2)
@@ -124,11 +128,10 @@ public class DiceManager : MonoBehaviour
         if (DoublesCount > 2)
         {
             Debug.Log("Go To Jail");
+            message = "You rolled doubles 3 times. Go to Jail.";
+            CanvasManager.Instance.HUD.ShowHUDMessage(message, 1.5f);
             return -99;
         }
-
-        ResetDice(false, Die1);
-        ResetDice(false, Die2);
 
         return totalRoll;
     }

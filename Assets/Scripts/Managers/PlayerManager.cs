@@ -109,7 +109,7 @@ public class PlayerManager : MonoBehaviour
         return null;
     }
 
-    public void AdvanceToNextPlayer()
+    public void AdvanceToNextPlayer(bool isInJail = false)
     {
         CurrentPlayer++;
         if (CurrentPlayer >= MAXPLAYERS)
@@ -127,8 +127,7 @@ public class PlayerManager : MonoBehaviour
         }
         GetCurrentPlayer().wHUD?.SetTabBGActive(true);
 
-        DiceManager.Instance.ResetDice();
-        CanvasManager.Instance.HUD.SetRollDiceButton(true);
+        CanvasManager.Instance.HUD.SetRollDiceButton(!isInJail, true);
     }
 
     public void CreatePieces()

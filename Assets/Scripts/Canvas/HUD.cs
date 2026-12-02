@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +13,6 @@ public class HUD : MonoBehaviour
 
     public TMP_Text HUDMessage;
     public Image ImageMessageBG;
-
 
     [Header("CenterUI Widget SpawnArea")]
     public RectTransform CenterWidgetSpawnPoint;
@@ -39,31 +39,41 @@ public class HUD : MonoBehaviour
         }
     }
 
-    public void SetRollDiceButton(bool _active)
+    public void SetRollDiceButton(bool _active, bool _isTurnEnd = false)
     {
         ButtonRoll.SetActive(_active);
         ButtonEndTurn.SetActive(!_active);
+        if (_isTurnEnd)
+        {
+            DiceManager.Instance.ResetDice(_isTurnEnd, DiceManager.Instance.Die1);
+            DiceManager.Instance.ResetDice(_isTurnEnd, DiceManager.Instance.Die2);
+        }
     }
 
-    public void ShowHUDMessage(string _message, float _duration)
+    public void ShowHUDMessage(string _message, float _duration, bool _isMoving = false)
     {
         HUDMessage.text = _message;
         HUDMessage.gameObject.SetActive(true);
         ImageMessageBG.gameObject.SetActive(true);
-        Invoke("HideHUDMessage", _duration);
+        StartCoroutine(HideHUDMessage(_duration, _isMoving));
     }
 
-    public void HideHUDMessage()
+    public IEnumerator HideHUDMessage(float _duration, bool _isMoving = false)
     {
+        yield return new WaitForSeconds(_duration);
+
         HUDMessage.gameObject.SetActive(false);
         ImageMessageBG.gameObject.SetActive(false);
-        CameraManager.SetCurrentCamera(eCameraPosition.main);
-        EvaluateEndTurn();
+        EvaluateEndTurn(_isMoving);
     }
 
-    public void EvaluateEndTurn()
+    public void EvaluateEndTurn(bool _isMoving = false)
     {
-        BottomUI.SetActive(true);
+        if (!_isMoving)
+        {
+            BottomUI.SetActive(true);
+            CameraManager.SetCurrentCamera(eCameraPosition.main);
+        }
         SetRollDiceButton(DiceManager.Instance.DoublesRolled);
     }
 
@@ -71,6 +81,7 @@ public class HUD : MonoBehaviour
     {
         Debug.Log("<color=green>OnEndTurnClicked</color>");
         AudioManager.PlayClick();
+        CameraManager.SetCurrentCamera(eCameraPosition.main);
         PlayerManager.Instance.AdvanceToNextPlayer();
     }
 

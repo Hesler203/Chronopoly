@@ -23,9 +23,7 @@ public class MoveCore : MonoBehaviour
 			currentPos = ePos.JustVisiting;
 			player.isInJail = true;
 			Debug.Log("Is in Jail");
-			PlayerManager.Instance.AdvanceToNextPlayer();
-			//TODO needs coroutine to wait
-			CanvasManager.Instance.HUD.EvaluateEndTurn();
+			PlayerManager.Instance.AdvanceToNextPlayer(player.isInJail);
 			return;
 		}
 
@@ -43,7 +41,6 @@ public class MoveCore : MonoBehaviour
 	IEnumerator MoveToSpot(int _diceRoll)
 	{
 		CameraManager.SetCurrentCamera(eCameraPosition.center, player.PlayerPiece.transform);
-		yield return new WaitForSeconds(1.0f);
 
 		StartCoroutine(MovePlayerToSpot(isPassGo, _diceRoll));
 
@@ -87,7 +84,7 @@ public class MoveCore : MonoBehaviour
 			//player.PlayerPiece.transform.Translate(player.PlayerPiece.transform.right * (pm.Offsets[player.PlayerIndex] * pm.OffsetMultiplier), Space.World);
 			StartCoroutine(SmoothMove((int)newPos));
 		}
-		yield return new WaitForSeconds(0.5f);
+		yield return new WaitForSeconds(.75f);
 
 		HandleLandingPos.InitHandleLandingPosition(player, this);
 		HandleLandingPos.SetLandingSpot();

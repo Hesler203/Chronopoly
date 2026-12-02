@@ -536,11 +536,11 @@ MonoBehaviour:
   Die1: {fileID: 1587902616}
   Die2: {fileID: 1795677516}
   RestLocation: {fileID: 215437128}
-  LaunchPointOffset: 6.75
-  LaunchForce: 15
-  LaunchTorque: 5
+  LaunchPointOffset: 10
+  LaunchForce: 25
+  LaunchTorque: 20
   isRiggedDice: 0
-  riggedDice1: 1
+  riggedDice1: 2
   riggedDice2: 2
   DoublesRolled: 0
   DoublesCount: 0
@@ -3641,13 +3641,12 @@ MonoBehaviour:
   Music: {fileID: 1705144272}
   SFX: {fileID: 1172007007}
   MusicTracks:
+  - {fileID: 8300000, guid: 46e1bb2a59bc59a4a83bd61780da126f, type: 3}
+  - {fileID: 8300000, guid: edb32baef1d054044804f8a4158d5eec, type: 3}
+  - {fileID: 8300000, guid: 4e3562886fc905547b01920d51fdd2b1, type: 3}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  CurrentTrack: 0
+  CurrentTrack: 2
   Click: {fileID: 8300000, guid: 5841256f39c9d554fb770f2c51852645, type: 3}
   Error: {fileID: 8300000, guid: 2783a17ace0835b44803a3e525fa0929, type: 3}
   Money: {fileID: 8300000, guid: d05483e11dfa09f42a9ce8bdc6ba2e4a, type: 3}
@@ -4977,7 +4976,7 @@ Rigidbody:
   m_GameObject: {fileID: 1587902614}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0.1
+  m_LinearDamping: 1
   m_AngularDamping: 0.5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -5156,7 +5155,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -7977461085611564787, guid: 638411679993d314ca13e1983ba2e9dd, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0c77e32447528b44096ea70ff4835f91, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4e3562886fc905547b01920d51fdd2b1, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -6516,7 +6515,7 @@ Rigidbody:
   m_GameObject: {fileID: 1795677515}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0.1
+  m_LinearDamping: 1
   m_AngularDamping: 0.5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
