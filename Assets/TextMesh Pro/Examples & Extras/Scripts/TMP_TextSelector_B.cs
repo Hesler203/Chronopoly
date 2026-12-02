@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using System.Collections;
@@ -12,6 +13,10 @@ namespace TMPro.Examples
 
     public class TMP_TextSelector_B : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IPointerUpHandler
     {
+        private Vector2 MousePosition => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+        private bool IsShiftPressed => Keyboard.current != null &&
+            (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
+
         public RectTransform TextPopup_Prefab_01;
 
         private RectTransform m_TextPopup_RectTransform;
@@ -84,7 +89,7 @@ namespace TMPro.Examples
             {
                 // Check if Mouse Intersects any of the characters. If so, assign a random color.
                 #region Handle Character Selection
-                int charIndex = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, m_Camera, true);
+                int charIndex = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, MousePosition, m_Camera, true);
 
                 // Undo Swap and Vertex Attribute changes.
                 if (charIndex == -1 || charIndex != m_lastIndex)
@@ -93,7 +98,7 @@ namespace TMPro.Examples
                     m_lastIndex = -1;
                 }
 
-                if (charIndex != -1 && charIndex != m_lastIndex && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
+                if (charIndex != -1 && charIndex != m_lastIndex && IsShiftPressed)
                 {
                     m_lastIndex = charIndex;
 
@@ -166,7 +171,7 @@ namespace TMPro.Examples
 
                 #region Word Selection Handling
                 //Check if Mouse intersects any words and if so assign a random color to that word.
-                int wordIndex = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, Input.mousePosition, m_Camera);
+                int wordIndex = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, MousePosition, m_Camera);
 
                 // Clear previous word selection.
                 if (m_TextPopup_RectTransform != null && m_selectedWord != -1 && (wordIndex == -1 || wordIndex != m_selectedWord))
@@ -203,7 +208,7 @@ namespace TMPro.Examples
 
 
                 // Word Selection Handling
-                if (wordIndex != -1 && wordIndex != m_selectedWord && !(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
+                if (wordIndex != -1 && wordIndex != m_selectedWord && !IsShiftPressed)
                 {
                     m_selectedWord = wordIndex;
 
@@ -239,7 +244,7 @@ namespace TMPro.Examples
 
                 #region Example of Link Handling
                 // Check if mouse intersects with any links.
-                int linkIndex = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, Input.mousePosition, m_Camera);
+                int linkIndex = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, MousePosition, m_Camera);
 
                 // Clear previous link selection if one existed.
                 if ((linkIndex == -1 && m_selectedLink != -1) || linkIndex != m_selectedLink)
@@ -258,7 +263,7 @@ namespace TMPro.Examples
                     // Debug.Log("Link ID: \"" + linkInfo.GetLinkID() + "\"   Link Text: \"" + linkInfo.GetLinkText() + "\""); // Example of how to retrieve the Link ID and Link Text.
 
                     Vector3 worldPointInRectangle;
-                    RectTransformUtility.ScreenPointToWorldPointInRectangle(m_TextMeshPro.rectTransform, Input.mousePosition, m_Camera, out worldPointInRectangle);
+                    RectTransformUtility.ScreenPointToWorldPointInRectangle(m_TextMeshPro.rectTransform, MousePosition, m_Camera, out worldPointInRectangle);
 
                     switch (linkInfo.GetLinkID())
                     {
@@ -311,7 +316,7 @@ namespace TMPro.Examples
             // Check if Mouse Intersects any of the characters. If so, assign a random color.
             #region Character Selection Handling
             /*
-            int charIndex = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, Input.mousePosition, m_Camera, true);
+            int charIndex = TMP_TextUtilities.FindIntersectingCharacter(m_TextMeshPro, MousePosition, m_Camera, true);
             if (charIndex != -1 && charIndex != m_lastIndex)
             {
                 //Debug.Log("Character [" + m_TextMeshPro.textInfo.characterInfo[index].character + "] was selected at POS: " + eventData.position);
@@ -336,7 +341,7 @@ namespace TMPro.Examples
             #region Word Selection Handling
             //Check if Mouse intersects any words and if so assign a random color to that word.
             /*
-            int wordIndex = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, Input.mousePosition, m_Camera);
+            int wordIndex = TMP_TextUtilities.FindIntersectingWord(m_TextMeshPro, MousePosition, m_Camera);
 
             // Clear previous word selection.
             if (m_TextPopup_RectTransform != null && m_selectedWord != -1 && (wordIndex == -1 || wordIndex != m_selectedWord))
@@ -396,7 +401,7 @@ namespace TMPro.Examples
             #region Link Selection Handling
             /*
             // Check if Mouse intersects any words and if so assign a random color to that word.
-            int linkIndex = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, Input.mousePosition, m_Camera);
+            int linkIndex = TMP_TextUtilities.FindIntersectingLink(m_TextMeshPro, MousePosition, m_Camera);
             if (linkIndex != -1)
             {
                 TMP_LinkInfo linkInfo = m_TextMeshPro.textInfo.linkInfo[linkIndex];
