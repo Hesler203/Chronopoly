@@ -22,6 +22,7 @@ public class Player : MonoBehaviour
     public int RollAmount;
     public bool isInJail;
     public soCard GetOutOfJailFreeCard;
+    public bool isMortgaging;
 
     public w_HUD wHUD;
     public PropManager mgPropManager;
