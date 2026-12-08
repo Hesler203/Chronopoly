@@ -90,4 +90,16 @@ public class PropManager : MonoBehaviour
         }
         return utilOwned;
     }
+
+    public eLightMask GetFirstOwnedPropLightMask()
+    {
+        if (ListPropertiesOwned.Count != 0)
+        {
+            return ListPropertiesOwned[0].so_SpotProp.LightMaskGroup;
+        }
+        else
+        {
+            return eLightMask.Terminator;
+        }
+    }
 }

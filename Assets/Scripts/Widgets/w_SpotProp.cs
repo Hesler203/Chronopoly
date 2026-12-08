@@ -21,6 +21,6 @@ public class w_SpotProp : w_Spot
             DestroyUI();
             return;
         }
-        CanvasManager.Instance.HUD.BottomUI.SetActive(false);
+        CanvasManager.Instance.HUD.TurnChoices.SetActive(false);
     }
 }

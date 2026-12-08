@@ -29,7 +29,16 @@ public class CameraManager : MonoBehaviour
         }
         else
         {
-            Instance.cameraTransform.SetParent(PlayerManager.GetCurrentPlayer().CameraPosition);
+            if (_target == null)
+            {
+                Instance.cameraTransform.SetParent(PlayerManager.GetCurrentPlayer().CameraPosition);
+            }
+            else
+            {
+                //Vector3 offset = new Vector3(0, PlayerManager.GetCurrentPlayer().CameraPosition.position.y, 0);
+                // _target.position += offset;
+                Instance.cameraTransform.SetParent(_target);
+            }
         }
 
         Instance.cameraTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);

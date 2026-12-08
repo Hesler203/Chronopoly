@@ -16,11 +16,15 @@ public class HUD : MonoBehaviour
 
     [Header("CenterUI Widget SpawnArea")]
     public RectTransform CenterWidgetSpawnPoint;
+    public GameObject ManageArrows;
 
-    [Header("BottomUI ButtonGroup")]
-    public GameObject BottomUI;
+    [Header("BottomUI ButtonGroups")]
+    [Header("TurnChoices")]
+    public GameObject TurnChoices;
     public GameObject ButtonRoll;
     public GameObject ButtonEndTurn;
+    [Header("ManageChoices")]
+    public GameObject ManageChoices;
 
     public void InitCanvas()
     {
@@ -71,7 +75,7 @@ public class HUD : MonoBehaviour
     {
         if (!_isMoving)
         {
-            BottomUI.SetActive(true);
+            TurnChoices.SetActive(true);
             CameraManager.SetCurrentCamera(eCameraPosition.main);
         }
         SetRollDiceButton(DiceManager.Instance.DoublesRolled);
@@ -90,7 +94,7 @@ public class HUD : MonoBehaviour
         Debug.Log("<color=green>OnRollClicked</color>");
         AudioManager.PlayClick();
         StartCoroutine(DiceManager.Instance.RollDice());
-        BottomUI.SetActive(false);
+        TurnChoices.SetActive(false);
     }
 
     public void OnTradeClicked()
@@ -105,6 +109,42 @@ public class HUD : MonoBehaviour
         Debug.Log("<color=green>OnManageClicked</color>");
         AudioManager.PlayClick();
         //TODO
+
+        eLightMask ownedPropLightMask = PlayerManager.GetCurrentPlayer().mgPropManager.GetFirstOwnedPropLightMask();
+        if (ownedPropLightMask != eLightMask.Terminator)
+        {
+            TurnChoices.SetActive(false);
+            ManageChoices.SetActive(true);
+            ManageArrows.SetActive(true);
+            LightManager.Instance.ActivateManageLighting(true, ownedPropLightMask);
+        }
+        else
+        {
+            Debug.Log("No properties owned.");
+            AudioManager.PlayError();
+        }
+    }
+
+    public void OnLeftManageArrowClicked()
+    {
+        Debug.Log("Next Light Group ");
+        LightManager.Instance.SwitchToNextLightMask();
+    }
+
+    public void OnRightManageArrowClicked()
+    {
+        Debug.Log("Previous Light Group ");
+        LightManager.Instance.SwitchToPreviousLightMask();
+    }
+
+    public void OnBackClicked()
+    {
+        Debug.Log("<color=green>Back Clicked<color>");
+        AudioManager.PlayClick();
+        TurnChoices.SetActive(true);
+        ManageChoices.SetActive(false);
+        ManageArrows.SetActive(false);
+        LightManager.Instance.ActivateManageLighting(false, eLightMask.Terminator);
     }
 
     public void OnLogClicked()

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -7,7 +6,9 @@ using UnityEngine;
 public class Board : MonoBehaviour
 {
     public static Board Instance;
+
     [NamedArray(typeof(ePos))] public Spot[] Spots;
+    [SerializeField][NamedArray(typeof(eLightMask))] private GameObject[] highlightGroups;
 
     public const int SALARY = 200;
 
@@ -19,5 +20,23 @@ public class Board : MonoBehaviour
     public static soSpot GetSpot(ePos _pos)
     {
         return Instance.Spots[(int)_pos].so_Spot;
+    }
+
+    public void SetManageHighlight(bool _active, eLightMask _lightMask)
+    {
+        foreach (GameObject highlightGroup in highlightGroups)
+        {
+            highlightGroup.SetActive(false);
+        }
+
+        if (!_active)
+        {
+            CameraManager.SetCurrentCamera(eCameraPosition.main);
+            return;
+        }
+
+        GameObject currentHighlightGroup = highlightGroups[(int)_lightMask];
+        currentHighlightGroup.SetActive(_active);
+        CameraManager.SetCurrentCamera(eCameraPosition.overhead, currentHighlightGroup.GetComponentInChildren<Highlight>().CameraPos);
     }
 }
