@@ -16,6 +16,8 @@ public class w_HUD : MonoBehaviour
     public TMP_Text PlayerMoney;
     public TMP_Text Shadow;
 
+    public GameObject InJailLabel;
+
     public void InitWidget(Player _player)
     {
         player = _player;

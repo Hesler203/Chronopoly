@@ -1,4 +1,3 @@
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class HandleLandingPosition : MonoBehaviour
@@ -38,6 +37,7 @@ public class HandleLandingPosition : MonoBehaviour
                 {
                     Debug.Log("This property is owned by another player - pay rent");
                     int rent = so_SpotProp.GetRent(so_SpotProp.HouseCount);
+
                     if (so_Spot.SpotType == eSpotType.Railroad)
                     {
                         rent = so_SpotProp.GetSpotRail().GetRent(owner.mgPropManager.GetRailCountOwned());
@@ -46,12 +46,21 @@ public class HandleLandingPosition : MonoBehaviour
                     {
                         rent = so_SpotProp.GetSpotUtil().GetRent(owner.mgPropManager.GetUtilCountOwned());
                     }
-                    player.AdjustPlayerMoney(-rent);
-                    owner.AdjustPlayerMoney(rent);
-                    so_SpotProp.AdjustIncomeGenerated(rent);
-                    message = player.GetPlayerPieceName() + " paid $" + rent +
-                                " in rent to " + owner.GetPlayerPieceName() + ".";
-                    CanvasManager.Instance.HUD.ShowHUDMessage(message, MessageTime);
+
+                    if (!so_SpotProp.isMortgaged)
+                    {
+                        player.AdjustPlayerMoney(-rent);
+                        owner.AdjustPlayerMoney(rent);
+                        so_SpotProp.AdjustIncomeGenerated(rent);
+                        message = player.GetPlayerPieceName() + " paid $" + rent +
+                                    " in rent to " + owner.GetPlayerPieceName() + ".";
+                        CanvasManager.Instance.HUD.ShowHUDMessage(message, MessageTime);
+                    }
+                    else
+                    {
+                        message = "Property is mortgaged. No rent due.";
+                        CanvasManager.Instance.HUD.ShowHUDMessage(message, MessageTime);
+                    }
                 }
                 else
                 {
@@ -67,16 +76,10 @@ public class HandleLandingPosition : MonoBehaviour
                 CanvasManager.Instance.HUD.ShowHUDMessage(message, MessageTime);
                 break;
             case eSpotType.Chance:
-                // TODO
-                //instantiate card widget
-                //so_Spot.GetCard();
-                CanvasManager.Instance.HUD.EvaluateEndTurn();
-                break;
             case eSpotType.CommChest:
-                // TODO
-                //instantiate card widget
-                //so_Spot.GetCard();
-                CanvasManager.Instance.HUD.EvaluateEndTurn();
+                soCard card = so_Spot.GetCard();
+                w_Card wCard = Instantiate(Resources.Load<GameObject>("Widgets/w_Card"), CanvasManager.Instance.HUD.CenterWidgetSpawnPoint).GetComponent<w_Card>();
+                wCard.InitWidget(card);
                 break;
             case eSpotType.GoToJail:
                 player.MvCore.MovePlayer(-99);

@@ -5,24 +5,27 @@ public class MoveCore : MonoBehaviour
 {
 	public ePos currentPos;
 	public HandleLandingPosition HandleLandingPos;
+	public bool isFast = false;
 
 	private Player player;
 	[SerializeField] private float moveSpeed = 0.5f; //how long it takes to move between spots
+	private float fastSpeed;
 	private ePos startPos;
 	private GameObject tempPos;
 	private bool isPassGo = false;
 
-	public void MovePlayer(int diceRoll)
+	public void MovePlayer(int diceRoll, bool _isFast = false)
 	{
 		player = PlayerManager.GetCurrentPlayer();
-
 		startPos = currentPos;
+		fastSpeed = moveSpeed;
 
 		if (diceRoll == -99) //TODO needs implement
 		{
 			currentPos = ePos.JustVisiting;
+			StartCoroutine(MoveToSpot(0));
 			player.isInJail = true;
-			Debug.Log("Is in Jail");
+			player.wHUD.InJailLabel.SetActive(true);
 			PlayerManager.Instance.AdvanceToNextPlayer(player.isInJail);
 			return;
 		}
@@ -35,6 +38,7 @@ public class MoveCore : MonoBehaviour
 			currentPos -= ePos.Terminator;
 		}
 
+		isFast = _isFast;
 		StartCoroutine(MoveToSpot(diceRoll));
 	}
 
@@ -63,6 +67,10 @@ public class MoveCore : MonoBehaviour
 
 		while (currentStep < totalSteps)
 		{
+			if (isFast)
+			{
+				fastSpeed = 2 * moveSpeed;
+			}
 			yield return new WaitForSeconds(moveSpeed);
 			currentStep++;
 			newPos = (ePos)(((int)startPos + currentStep) % (int)ePos.Terminator);
@@ -79,13 +87,12 @@ public class MoveCore : MonoBehaviour
 
 			Transform spotToMoveFrom = Board.Instance.Spots[(int)startPos].transform;
 			Transform spotToMoveTo = Board.Instance.Spots[(int)newPos].transform;
-			//TODO optional
-			//player.PlayerPiece.transform.SetPositionAndRotation(spotToMoveTo.position, spotToMoveTo.rotation);
-			//player.PlayerPiece.transform.Translate(player.PlayerPiece.transform.right * (pm.Offsets[player.PlayerIndex] * pm.OffsetMultiplier), Space.World);
 			StartCoroutine(SmoothMove((int)newPos));
 		}
 		yield return new WaitForSeconds(.75f);
 
+		isFast = false;
+		fastSpeed = moveSpeed;
 		HandleLandingPos.InitHandleLandingPosition(player, this);
 		HandleLandingPos.SetLandingSpot();
 	}

@@ -126,8 +126,14 @@ public class PlayerManager : MonoBehaviour
             player.wHUD?.SetTabBGActive(false);
         }
         GetCurrentPlayer().wHUD?.SetTabBGActive(true);
-
+        CanvasManager.Instance.HUD.ButtonManage.interactable = PlayerManager.GetCurrentPlayer().mgPropManager.ownsProperty;
         CanvasManager.Instance.HUD.SetRollDiceButton(!isInJail, true);
+        if (isInJail)
+        {
+            string message = GetCurrentPlayer().PlayerName + " is in jail!";
+            Debug.Log(message);
+            CanvasManager.Instance.HUD.ShowHUDMessage(message, 1.5f);
+        }
     }
 
     public void CreatePieces()

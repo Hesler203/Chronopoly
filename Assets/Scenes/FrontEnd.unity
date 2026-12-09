@@ -823,7 +823,16 @@ MonoBehaviour:
   - 1
   Music: {fileID: 883323544}
   SFX: {fileID: 1186258516}
+  MusicTracks:
+  - {fileID: 8300000, guid: 4e3562886fc905547b01920d51fdd2b1, type: 3}
+  - {fileID: 8300000, guid: edb32baef1d054044804f8a4158d5eec, type: 3}
+  - {fileID: 8300000, guid: 46e1bb2a59bc59a4a83bd61780da126f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  CurrentTrack: 0
   Click: {fileID: 8300000, guid: 5841256f39c9d554fb770f2c51852645, type: 3}
+  Error: {fileID: 0}
+  Money: {fileID: 0}
 --- !u!1 &2036312663
 GameObject:
   m_ObjectHideFlags: 0
@@ -900,6 +909,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   Players: []
+  CurrentPlayer: 0
+  Offsets:
+  - 0.15
+  - 0.05
+  - -0.15
+  - -0.05
+  OffsetMultiplier: 12
 --- !u!114 &2036312668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -916,10 +932,10 @@ MonoBehaviour:
   - English - US
   - English - UK
   Difficulty: 2
-  Language: 
+  Language: 0
   PlayerName: 
   isAnimationsOn: 0
-  DiceColor: 
+  DiceColor: 0
   isUsageSharingOn: 0
   OutcomeCounts: 00000000000000000000000000000000000000000000000000000000000000000000000000000000i
   MostMoneyEarned: 0
