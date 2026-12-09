@@ -24,6 +24,7 @@ public class PropManager : MonoBehaviour
 {
     private Player player;
     public List<PropertyOwnership> ListPropertiesOwned;
+    public bool ownsProperty;
     public const int MAXHOUSES = 3;
     public int TotalHousesOwned;
     public int TotalHotelsOwned;
@@ -42,7 +43,9 @@ public class PropManager : MonoBehaviour
             ListPropertiesOwned.Add(new PropertyOwnership(_soSpotProp, false, 0, 0));
             player.AdjustPlayerMoney(-_soSpotProp.GetPrice());
             AudioManager.PlayMoney();
+            _soSpotProp.PropOwner = player;
             Board.Instance.Spots[(int)_soSpotProp.SpotPosition].ChangeCubeColorToOwnerColor(player);
+            CanvasManager.Instance.HUD.ButtonManage.interactable = ownsProperty = true;
             return true;
         }
         else
@@ -60,6 +63,30 @@ public class PropManager : MonoBehaviour
             if (property.so_SpotProp == _soSpotProp) return true;
         }
         return false;
+    }
+
+    public void MortgageProperty(soSpotProp _soSpotProp)
+    {
+        string message = player.PlayerName + " mortgaged " + _soSpotProp.SpotName + "\nfor $" + _soSpotProp.MortgageValue;
+        Debug.Log(message);
+        AudioManager.PlayMoney();
+        player.AdjustPlayerMoney(_soSpotProp.MortgageValue);
+        CanvasManager.Instance.HUD.ShowHUDMessage(message, 2f, true);
+        _soSpotProp.isMortgaged = true;
+        _soSpotProp.MortgagedIcon = Board.Instance.SpawnMortgagedIcon(Board.Instance.Spots[(int)(_soSpotProp.SpotPosition)]);
+    }
+
+    public void UnmortgageProperty(soSpotProp _soSpotProp)
+    {
+        float interest = 1.1f;
+        int unmortgagePrice = (int)(_soSpotProp.MortgageValue * interest);
+        string message = player.PlayerName + " unmortgaged " + _soSpotProp.SpotName + "\nfor $" + unmortgagePrice;
+        Debug.Log(message);
+        AudioManager.PlayMoney();
+        player.AdjustPlayerMoney(-unmortgagePrice);
+        CanvasManager.Instance.HUD.ShowHUDMessage(message, 2f, true);
+        _soSpotProp.isMortgaged = false;
+        Destroy(_soSpotProp.MortgagedIcon);
     }
 
     public int GetHouseCount(soSpotProp _soSpotProp)

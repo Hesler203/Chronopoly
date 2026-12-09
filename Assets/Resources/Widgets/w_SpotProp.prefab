@@ -797,7 +797,6 @@ RectTransform:
   - {fileID: 3895411189256982425}
   - {fileID: 4858850592116681829}
   - {fileID: 704670643747967582}
-  - {fileID: 3853332380572393972}
   m_Father: {fileID: 8850393484241862363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1246,6 +1245,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4176291467093314229}
+  - {fileID: 3853332380572393972}
   - {fileID: 3465058299345306008}
   - {fileID: 2681202331383041184}
   - {fileID: 5841183777407824382}
@@ -1633,7 +1633,7 @@ GameObject:
   - component: {fileID: 3104281063721100480}
   - component: {fileID: 7477735966093055139}
   m_Layer: 5
-  m_Name: ImageHelp
+  m_Name: Title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1653,12 +1653,12 @@ RectTransform:
   m_Children:
   - {fileID: 5256959744263109161}
   - {fileID: 9008177123968964544}
-  m_Father: {fileID: 4176291467093314229}
+  m_Father: {fileID: 8850393484241862363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 448.5}
-  m_SizeDelta: {x: 1120, y: -926}
+  m_AnchoredPosition: {x: 0, y: 450.5}
+  m_SizeDelta: {x: 1120, y: -17}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3104281063721100480
 CanvasRenderer:

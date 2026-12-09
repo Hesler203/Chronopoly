@@ -4,6 +4,7 @@ public class Spot : MonoBehaviour
 {
     public soSpot so_Spot;
     public GameObject CubeOwnerColor;
+    public GameObject MortgagedIcon;
 
     public void ChangeCubeColorToOwnerColor(Player owner)
     {
@@ -16,5 +17,10 @@ public class Spot : MonoBehaviour
         {
             CubeOwnerColor.SetActive(false);
         }
+    }
+
+    public void ActivateMortgagedIcon(bool _active)
+    {
+        MortgagedIcon.SetActive(_active);
     }
 }

@@ -23,12 +23,14 @@ public class HUD : MonoBehaviour
     public GameObject TurnChoices;
     public GameObject ButtonRoll;
     public GameObject ButtonEndTurn;
+    public Button ButtonManage;
     [Header("ManageChoices")]
     public GameObject ManageChoices;
 
     public void InitCanvas()
     {
         //PlayerManager.Instance.DetermineTurnOrder();
+        ButtonManage.interactable = PlayerManager.GetCurrentPlayer().mgPropManager.ownsProperty;
         SetRollDiceButton(true);
         HUDMessage.gameObject.SetActive(false);
         ImageMessageBG.gameObject.SetActive(false);
@@ -139,7 +141,7 @@ public class HUD : MonoBehaviour
 
     public void OnBackClicked()
     {
-        Debug.Log("<color=green>Back Clicked<color>");
+        Debug.Log("<color=green>Back Clicked</color>");
         AudioManager.PlayClick();
         TurnChoices.SetActive(true);
         ManageChoices.SetActive(false);

@@ -216,7 +216,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4585046657478973397
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1592,7 +1592,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 3715952816861354449}
   m_OnClick:
     m_PersistentCalls:
@@ -3379,6 +3379,7 @@ MonoBehaviour:
   TurnChoices: {fileID: 1509892673867884054}
   ButtonRoll: {fileID: 8777006866113135966}
   ButtonEndTurn: {fileID: 6489129838839888625}
+  ButtonManage: {fileID: 2229362612556019110}
   ManageChoices: {fileID: 8043860601204173541}
 --- !u!1 &7786591658373847127
 GameObject:
@@ -3798,7 +3799,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 6721077067442683262}
   m_OnClick:
     m_PersistentCalls:

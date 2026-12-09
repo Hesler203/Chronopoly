@@ -182,4 +182,10 @@ public class CanvasManager : MonoBehaviour
         w_SpotProp widget = Instantiate(Resources.Load<GameObject>("Widgets/w_SpotProp"), HUD.CenterWidgetSpawnPoint).GetComponent<w_SpotProp>();
         widget.InitWidget(_soSpot);
     }
+    public void ShowManagePropWidget(soSpotProp _soSpotProp)
+    {
+        HUD.ManageChoices.SetActive(false);
+        w_ManageProp widget = Instantiate(Resources.Load<GameObject>("Widgets/w_ManageProp"), HUD.CenterWidgetSpawnPoint).GetComponent<w_ManageProp>();
+        widget.InitWidget(_soSpotProp);
+    }
 }

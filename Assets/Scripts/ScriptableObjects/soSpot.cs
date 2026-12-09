@@ -11,6 +11,8 @@ public class soSpot : ScriptableObject
 	public Sprite SpotArt;
 	public AudioClip SpotAudio;
 
+	public int TimesLandedOn;
+
 	public virtual int GetPrice()
 	{
 		return -99;

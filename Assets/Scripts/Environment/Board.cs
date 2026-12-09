@@ -39,4 +39,13 @@ public class Board : MonoBehaviour
         currentHighlightGroup.SetActive(_active);
         CameraManager.SetCurrentCamera(eCameraPosition.overhead, currentHighlightGroup.GetComponentInChildren<Highlight>().CameraPos);
     }
+
+    public GameObject SpawnMortgagedIcon(Spot _spot)
+    {
+        SpriteRenderer iconSprite = Instantiate(Resources.Load<GameObject>("Prefabs/MortgagedIcon"), _spot.transform).GetComponent<SpriteRenderer>();
+        Color color = PlayerManager.GetCurrentPlayer().PlayerColor;
+        color.a = 0.85f;
+        iconSprite.color = color;
+        return iconSprite.gameObject;
+    }
 }

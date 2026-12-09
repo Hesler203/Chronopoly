@@ -18,6 +18,7 @@ public class HandleLandingPosition : MonoBehaviour
     {
         // TODO set current spot & switch between spot types
         soSpot so_Spot = Board.GetSpot(moveCore.currentPos);
+        so_Spot.TimesLandedOn++;
         CameraManager.SetCurrentCamera(eCameraPosition.overhead);
         string message = null;
 
@@ -47,6 +48,7 @@ public class HandleLandingPosition : MonoBehaviour
                     }
                     player.AdjustPlayerMoney(-rent);
                     owner.AdjustPlayerMoney(rent);
+                    so_SpotProp.AdjustIncomeGenerated(rent);
                     message = player.GetPlayerPieceName() + " paid $" + rent +
                                 " in rent to " + owner.GetPlayerPieceName() + ".";
                     CanvasManager.Instance.HUD.ShowHUDMessage(message, MessageTime);
